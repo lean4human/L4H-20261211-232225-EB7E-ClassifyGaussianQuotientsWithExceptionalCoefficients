@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower entry may be zero or equal to the upper entry in the quantified domain. The classification then excludes both cases.",
+      "clause": "parameter-domain",
+      "conclusion": "Every integer quadruple satisfying the stated inequalities is represented by a unique natural quadruple, and the converse also holds.",
+      "definitions": "The Gaussian indices are the upper and lower entries. The other two parameters index the geometric sums in the denominator.",
+      "dependencies": "The Gaussian definition on page one supplies the index convention. The finite search bounds on page fifteen describe the reported computation.",
+      "hypotheses": "The three implications require the lower entry to be at most the upper entry and the two denominator indices to be positive.",
+      "nonvacuity": "The domain contains the quadruple with upper entry six, lower entry one and denominator indices two and three.",
+      "quantifiers": "The four parameter quantifiers are universal. All subsequent definitions and both sides of the equivalence use the same four parameters.",
+      "scope_and_credit": "The parameter domain implements the classification asked in the first sentence by Madjid Mirzavaziri and Daniel Yaqubi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index of one gives the constant polynomial one. The sign classification determines whether either index can equal one.",
+      "clause": "q-integer",
+      "conclusion": "Each geometric sum is monic with constant coefficient one and degree one less than its index.",
+      "definitions": "The polynomial indeterminate in Lean models the indeterminate in the geometric sum. The finite range starts at zero.",
+      "dependencies": "The formula is the definition at the start of the introduction on page one. Lean uses integer polynomials.",
+      "hypotheses": "The hypotheses give positive indices to both geometric sums wherever they are used in the quotient.",
+      "nonvacuity": "The geometric sums for indices two and three have two and three distinct monomials, respectively.",
+      "quantifiers": "For each positive denominator index, the summation includes every natural exponent strictly less than that index.",
+      "scope_and_credit": "The two denominator factors use Mirzavaziri and Yaqubi’s geometric-sum convention, with the factors multiplied in the polynomial ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes one at lower entry zero. At equal entries the full subset also has weight zero and contributes one.",
+      "clause": "gaussian-polynomial",
+      "conclusion": "The introduction on page one identifies this weighted subset polynomial with the product formula displayed in the manuscript.",
+      "definitions": "Each subset contributes the indeterminate to the power given by the subset sum minus the sum of the smallest possible entries.",
+      "dependencies": "The source states the product and subset descriptions together on page one. Lean realizes the latter by finite sums over subsets.",
+      "hypotheses": "The hypothesis on the lower entry ensures such subsets exist. For every summand, the subset sum is at least the subtracted quantity.",
+      "nonvacuity": "For upper entry six and lower entry one, the singleton subsets yield the six powers from degree zero through degree five.",
+      "quantifiers": "For every admissible pair of Gaussian indices, the Lean finite sum ranges over all subsets with the specified cardinality.",
+      "scope_and_credit": "The definition implements the Gaussian binomial coefficient appearing in the authors’ classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one index is one, its factor is the unit polynomial. This boundary is already covered by the same identity.",
+      "clause": "exact-polynomial-quotient",
+      "conclusion": "The identity is equivalent to the rational quotient being a polynomial. Monic division ensures integral coefficients whenever the rational quotient is polynomial.",
+      "definitions": "The multiplication identity expresses exact division by the product of the two geometric sums in the integer polynomial ring.",
+      "dependencies": "The argument uses the source definitions of the factors and the integral-domain and monic division properties of integer polynomials.",
+      "hypotheses": "Both positive indices give monic denominator factors with constant term one, so the product can be cancelled and has an integral monic division algorithm.",
+      "nonvacuity": "For upper entry six and lower entry one, the factors indexed by two and three divide the Gaussian polynomial with quotient one minus the indeterminate plus its square.",
+      "quantifiers": "The left side of the equivalence existentially quantifies a single integer polynomial for each quadruple. The sign conditions use that same polynomial.",
+      "scope_and_credit": "The first sentence of the paper asks for exact polynomiality along with the coefficient pattern. The quotient witness expresses its polynomiality requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree two the two exceptional indices coincide. The linear equation is then repeated and the remaining degrees are still tested.",
+      "clause": "exceptional-coefficients",
+      "conclusion": "The linear and penultimate coefficients are minus one. Each coefficient at every other degree is nonnegative, including the zero tail.",
+      "definitions": "The first exceptional coefficient is the linear coefficient. The second index is the natural degree of the quotient decreased by one.",
+      "dependencies": "The Gaussian polynomial and geometric factors are monic with constant term one. Polynomial coefficient and natural degree are the Lean operations needed here.",
+      "hypotheses": "The polynomial witness satisfies the exact product identity. Consequently its constant and leading coefficients are both one, and a negative linear coefficient forces degree at least two.",
+      "nonvacuity": "The quotient for upper entry six, lower entry one and denominator indices two and three has degree two and a single negative linear coefficient.",
+      "quantifiers": "Both exceptional equalities refer to the same quotient. Every natural degree distinct from each of the two indices is quantified for the nonnegativity requirement.",
+      "scope_and_credit": "The sign requirement follows the first sentence of Problem Seven dot Two. The degree-two convention makes the shared index explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either endpoint the Gaussian degree is zero, so exact division only gives a constant quotient. The guard requiring degree at least two makes natural subtraction agree with the signed expression on the right.",
+      "clause": "degree-and-interior-constraints",
+      "conclusion": "Comparing degree one and using that the quotient has constant coefficient one gives the two denominator lower bounds and an interior lower entry for a negative linear coefficient.",
+      "definitions": "The manuscript computes the candidate degree by subtracting the sum of the two denominator degrees from the Gaussian degree.",
+      "dependencies": "This correspondence uses the extremal weights of the subsets, the first two coefficients of the geometric sums and the degree law for nonzero products.",
+      "hypotheses": "Exact division gives the degree difference. The coefficient of degree one of the Gaussian polynomial is one for an interior lower entry and zero at the endpoints.",
+      "nonvacuity": "The boundary example with upper entry six and lower entry one gives a candidate degree of two with the denominator indices two and three.",
+      "quantifiers": "The bounds are tested for every permitted quadruple as conjuncts on the right side of the equivalence.",
+      "scope_and_credit": "The interior and degree conditions are part of the manuscript’s arithmetic characterization of the authors’ first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one cancels in each geometric factor and in the Gaussian product. Beyond the larger denominator index both indicators vanish and the Gaussian exponents are already nonnegative.",
+      "clause": "cyclotomic-divisibility",
+      "conclusion": "The sum on the left is at most the floor from the Gaussian numerator, which is equivalent to a nonnegative exponent of that cyclotomic factor in the quotient.",
+      "definitions": "The three natural quotients are floors of the corresponding nonnegative rational quotients. Each divisibility test contributes one or zero.",
+      "dependencies": "Counting multiples in the Gaussian product gives its cyclotomic exponents. Proposition Two dot One carries out this method for the paper’s particular family.",
+      "hypotheses": "The original parameter bounds make all indices nonnegative and all tested divisors positive. The Gaussian polynomial has integral coefficients.",
+      "nonvacuity": "For the upper entry six, lower entry one and denominator indices two and three, the two ordered tests have both sides equal.",
+      "quantifiers": "Every integer cyclotomic order from two through the larger denominator index, inclusive, has a corresponding natural order in Lean.",
+      "scope_and_credit": "The test handles arbitrary positive denominator indices and includes orders dividing both. It is the polynomiality part of the submitted classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty weight list contributes one at index zero and zero elsewhere. The guards select zero whenever a shifted index would be negative.",
+      "clause": "representation-count-and-differences",
+      "conclusion": "The count for the complete weight list is the coefficient of the reciprocal geometric factors. Each signed difference multiplies that generating series by the corresponding numerator factor.",
+      "definitions": "The weight list contains both denominator indices followed by the positive integers up to the lower entry. The offset list contains two ones followed by the Gaussian numerator exponents.",
+      "dependencies": "The Gaussian product on page one and the coefficient notation on page two support the correspondence. The count and difference use ordinary integer arithmetic.",
+      "hypotheses": "Every weight is positive. A variable in a representation of a nonnegative integer is therefore at most that integer, which justifies the bounded summation.",
+      "nonvacuity": "The zero tuple supplies a unique representation at index zero, and all positive offsets leave the resulting constant coefficient equal to one.",
+      "quantifiers": "For each coefficient index the count ranges over all nonnegative values of the two denominator variables and the variables indexed from one through the Gaussian lower entry.",
+      "scope_and_credit": "The representation and difference formulas specify the added arithmetic form of the first question. The original authors supplied the Gaussian product and the classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degrees two and three the test interval is empty. In even degree the middle coefficient is included and reflection fixes its index.",
+      "clause": "midpoint-and-equivalence",
+      "conclusion": "The Gaussian polynomial and the two factors are reciprocal, so their exact quotient is reciprocal. Its constant, leading and exceptional coefficients are determined, and reflection gives the other required nonnegative coefficients.",
+      "definitions": "The computed difference is the corresponding coefficient of the quotient once exact divisibility holds. The candidate degree then equals the degree of that quotient.",
+      "dependencies": "The two-way correspondence uses the degree and cyclotomic tests, the generating series interpretation of the difference and reciprocity under exact division.",
+      "hypotheses": "The forward direction starts with the exact quotient and its sign pattern. The reverse direction starts with the three arithmetic conditions, which supply exact division and the lower-half coefficient bounds.",
+      "nonvacuity": "For upper entry twelve, lower entry one and denominator indices two and three the quotient has degree eight. The tested coefficients at degrees two, three and four are one, zero and zero.",
+      "quantifiers": "The right side universally checks all natural degrees from two to the floored midpoint, including the endpoints if the interval is inhabited.",
+      "scope_and_credit": "The equivalence gives a uniform arithmetic criterion for the first sentence of Problem Seven dot Two. The final sentence and its known refutation concern a separate sufficient condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfd9eabc1d43c0b99cfe3432bb51c00e7d0f963fd6ad5a68f54d93611fc41002",
+  "repository": "lean4human/L4H-20261211-232225-EB7E-ClassifyGaussianQuotientsWithExceptionalCoefficients",
+  "reviewer_operation": "site-review-zSQmFZ6LKdOuzKH2J2nrqIEtapmVFcL9j2mhwXF6vy0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Problem Seven dot Two asks for every quadruple giving an exact Gaussian quotient with the sign pattern stated on printed page sixteen. The anchors cover its parameter domain, both polynomial definitions, exact division, the two specified coefficients and every remaining coefficient. They also cover the complete arithmetic criterion added by the manuscript, including the degree bounds, all relevant cyclotomic orders, the finite differences and the midpoint interval. The degree and low-coefficient identities account for the first bounds, the cyclotomic orders account for polynomiality, and reciprocity transports the half-interval test to all other degrees. Both directions connect the same four parameters. The second question of Problem Seven dot Two has the separate weak increase hypothesis.",
+  "source_digest": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1",
+  "target_id": "proposition"
+}
