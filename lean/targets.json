@@ -24,6 +24,30 @@
           "value": "对具有指定负系数的高斯二项式商给出完整算术判据，可以确定哪些参数会产生这种符号分布，并把原文的有限检索推广为适用于所有参数的统一判定。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty products and empty subsets give one. At quotient degree two the exceptional indices coincide. The guard on the candidate degree justifies the use of natural subtraction there.",
+        "correspondence": {
+          "conclusion": "The Lean equivalence asks for necessity and sufficiency of the arithmetic tests for existence of the exact integer quotient with the specified coefficient pattern.",
+          "correspondence": "The cyclotomic inequalities express exact polynomiality, the finite differences express coefficients, and reciprocity accounts for the reduction of the sign tests to the midpoint.",
+          "definitions": "Finite geometric sums implement the two denominator factors. The weighted subset polynomial implements the Gaussian numerator using the definition on printed page one.",
+          "hypotheses": "The universal domain consists of natural parameters with the lower Gaussian entry bounded above by the upper entry and with two positive denominator indices.",
+          "reviewer": "site-review-zSQmFZ6LKdOuzKH2J2nrqIEtapmVFcL9j2mhwXF6vy0",
+          "scope": "The first question ranges over all admissible quadruples. The bounded computation in Section Seven and the separately posed weak monotonicity question each have their own scope.",
+          "source_statement": "The first sentence of Problem Seven dot Two on printed page sixteen of the first arXiv version asks for a classification of quadruples by exact polynomiality and the specified exceptional coefficients."
+        },
+        "dependencies": "The target imports Mathlib and defines its own Gaussian polynomial, geometric sums, finite representation counts and finite differences. The correspondence uses the source product formula and reciprocity.",
+        "domains": "The parameters and the effective test indices are natural numbers. The quotient is an integer polynomial and the difference values are integers.",
+        "evidence": {
+          "audit_sha256": "3ecbd7eb16fc6aa220c679c4bbbdc7ddcb84bf3d7c88e8a6333fd0d8ddc3c00c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cfd9eabc1d43c0b99cfe3432bb51c00e7d0f963fd6ad5a68f54d93611fc41002"
+        },
+        "nonvacuity": "The quadruple with upper entry six, lower entry one and denominator indices two and three has quotient one minus the indeterminate plus its square.",
+        "preparer": "site-publication-71add0399b06be76170f31bc11c2d612c725dd6d",
+        "reviewer": "site-review-zSQmFZ6LKdOuzKH2J2nrqIEtapmVFcL9j2mhwXF6vy0",
+        "source_sha256": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1",
+        "target_digest": "412d62f222da5dcce7f55f0d24d4f7c2892d4a9f3d23ba703e939cbbf8508a05"
+      },
       "source": {
         "authors": [
           "Madjid Mirzavaziri",
@@ -35,7 +59,7 @@
         "revision": "71add0399b06be76170f31bc11c2d612c725dd6d",
         "sha256": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "412d62f222da5dcce7f55f0d24d4f7c2892d4a9f3d23ba703e939cbbf8508a05"
     }
   }
