@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,k,a,b$ be integers with $0\\le k\\le N$ and $a,b\\ge 1$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ N k a b : ℕ, k ≤ N → 1 ≤ a → 1 ≤ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, the $q$-integer is $[n]_q=\\sum_{j=0}^{n-1}q^j$.",
+      "id": "q-integer",
+      "lean_fragment": "let qInteger (n : ℕ) : Polynomial ℤ :=\n    Finset.sum (Finset.range n) fun j => (Polynomial.X : Polynomial ℤ) ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Gaussian binomial coefficient is\n$$\\genfrac{[}{]}{0pt}{}{N}{k}_q=\\prod_{j=1}^{k}\\frac{1-q^{N-k+j}}{1-q^j},$$\nwith empty product one.",
+      "id": "gaussian-polynomial",
+      "lean_fragment": "let gaussian (N k : ℕ) : Polynomial ℤ :=\n    Finset.sum (Finset.powersetCard k (Finset.range N)) fun subset =>\n      (Polynomial.X : Polynomial ℤ) ^ (Finset.sum subset id - k * (k - 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Polynomiality means that $P\\in\\mathbb Z[q]$ satisfies the exact identity $\\genfrac{[}{]}{0pt}{}{N}{k}_q=[a]_q[b]_qP(q)$.",
+      "id": "exact-polynomial-quotient",
+      "lean_fragment": "(∃ P : Polynomial ℤ,\n      gaussian N k = qInteger a * qInteger b * P ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a polynomial with coefficients equal to $-1$ at degrees $1$ and $D-1$, where $D=\\deg P$, and nonnegative coefficients at every other degree. The two specified indices can coincide when $D=2$.",
+      "id": "exceptional-coefficients",
+      "lean_fragment": "P.coeff 1 = -1 ∧ P.coeff (P.natDegree - 1) = -1 ∧\n      ∀ t : ℕ, t ≠ 1 → t ≠ P.natDegree - 1 → 0 ≤ P.coeff t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $0<k<N$, $a,b\\ge 2$, and $L\\ge 2$.",
+      "id": "degree-and-interior-constraints",
+      "lean_fragment": "0 < k ∧ k < N ∧ 2 ≤ a ∧ 2 ≤ b ∧ 2 ≤ D ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every integer $d$ with $2\\le d\\le\\max(a,b)$,\n   $$\\left\\lfloor\\frac{k}{d}\\right\\rfloor+\\left\\lfloor\\frac{N-k}{d}\\right\\rfloor+\\mathbf{1}_{d\\mid a}+\\mathbf{1}_{d\\mid b}\\le\\left\\lfloor\\frac{N}{d}\\right\\rfloor.$$",
+      "id": "cyclotomic-divisibility",
+      "lean_fragment": "(∀ d : ℕ, 2 ≤ d → d ≤ max a b →\n        (if d ∣ a then 1 else 0) + (if d ∣ b then 1 else 0) +\n          k / d + (N - k) / d ≤ N / d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the following arithmetic characterization. Put $L=k(N-k)-(a-1)-(b-1)$. Let $C(t)$ count the nonnegative integer tuples $(u,v,x_1,\\ldots,x_k)$ such that\n$$a u+b v+\\sum_{j=1}^k jx_j=t.$$\nSet $C(t)=0$ for $t<0$. For a positive integer $h$, put $(\\Delta_h f)(t)=f(t)-f(t-h)$, using zero for negative indices, and set\n$$A=\\Delta_1^2\\left(\\prod_{j=1}^k\\Delta_{N-k+j}\\right) C,$$\nwhere the product means composition.",
+      "id": "representation-count-and-differences",
+      "lean_fragment": "let countRepresentations (weights : List ℕ) : ℕ → ℤ :=\n    weights.foldr\n      (fun weight previous t =>\n        Finset.sum (Finset.range (t + 1)) fun u =>\n          if u * weight ≤ t then previous (t - u * weight) else 0)\n      (fun t => if t = 0 then 1 else 0)\n  let takeDifferences (offsets : List ℕ) (f : ℕ → ℤ) : ℕ → ℤ :=\n    offsets.foldr\n      (fun offset previous t =>\n        previous t - (if offset ≤ t then previous (t - offset) else 0))\n      f\n  ∀ N k a b : ℕ, k ≤ N → 1 ≤ a → 1 ≤ b →\n    let D := k * (N - k) - ((a - 1) + (b - 1))\n    let weights := [a, b] ++ (List.range k).map (fun j => j + 1)\n    let offsets := [1, 1] ++ (List.range k).map (fun j => N - k + j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every integer $t$ with $2\\le t\\le\\lfloor L/2\\rfloor$, one has $A(t)\\ge 0$.",
+      "id": "midpoint-and-equivalence",
+      "lean_fragment": "∀ t : ℕ, 2 ≤ t → t ≤ D / 2 →\n        0 ≤ takeDifferences offsets (countRepresentations weights) t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71add0399b06be76170f31bc11c2d612c725dd6d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks for a uniform arithmetic criterion. It uses floor divisions and divisibility tests for exact polynomiality, followed by finite differences of weighted representation counts for the coefficient signs.",
+      "credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the classification in the first sentence of Problem Seven dot Two. Victor J. W. Guo and Christian Krattenthaler proposed the motivating sign pattern for a particular family.",
+      "motivation": "A finite search in the paper found the specified sign pattern in many Gaussian binomial quotients. The authors ask which parameter choices give an exact polynomial quotient with minus one as its linear and penultimate coefficients and nonnegative coefficients at all other degrees.",
+      "statement": "Characterize all quadruples $(N,k,a,b)$ for which\n$$P(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q[b]_q}$$\nis a polynomial with coefficients equal to $-1$ at degrees $1$ and $D-1$, where $D=\\deg P$, and nonnegative coefficients at every other degree. The two specified indices can coincide when $D=2$.\n\nEstablish the following arithmetic characterization. Put $L=k(N-k)-(a-1)-(b-1)$. Let $C(t)$ count the nonnegative integer tuples $(u,v,x_1,\\ldots,x_k)$ such that\n$$a u+b v+\\sum_{j=1}^k jx_j=t.$$\nSet $C(t)=0$ for $t<0$. For a positive integer $h$, put $(\\Delta_h f)(t)=f(t)-f(t-h)$, using zero for negative indices, and set\n$$A=\\Delta_1^2\\left(\\prod_{j=1}^k\\Delta_{N-k+j}\\right) C,$$\nwhere the product means composition. The required quadruples are exactly those satisfying all three conditions.\n\n1. $0<k<N$, $a,b\\ge 2$, and $L\\ge 2$.\n2. For every integer $d$ with $2\\le d\\le\\max(a,b)$,\n   $$\\left\\lfloor\\frac{k}{d}\\right\\rfloor+\\left\\lfloor\\frac{N-k}{d}\\right\\rfloor+\\mathbf{1}_{d\\mid a}+\\mathbf{1}_{d\\mid b}\\le\\left\\lfloor\\frac{N}{d}\\right\\rfloor.$$\n3. For every integer $t$ with $2\\le t\\le\\lfloor L/2\\rfloor$, one has $A(t)\\ge 0$.\n\nHere each divisibility indicator is one when the divisibility holds and zero otherwise.",
+      "title": "Characterization of Gaussian binomial quotients with exceptional coefficients"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明一个统一的算术判据。判据用取整商与整除关系检验精确相除，再利用加权表示数的有限差分检验系数符号。",
+      "credit": "Madjid Mirzavaziri 和 Daniel Yaqubi 在问题七点二的首句提出分类问题。Victor J. W. Guo 和 Christian Krattenthaler 针对一个特定参数族提出了启发该问题的系数符号猜想。",
+      "motivation": "原论文的有限计算发现，多组参数产生具有指定符号分布的高斯二项式商。作者询问哪些参数使该商为多项式，且一次项和次高次项的系数都为负一，其余系数均非负。",
+      "statement": "刻画所有符合下述条件的四元组 $(N,k,a,b)$。商\n$$P(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q[b]_q}$$\n是多项式。记 $D=\\deg P$，则次数 $1$ 与 $D-1$ 处的系数均为 $-1$，其余各次的系数均非负。若 $D=2$，这两个指定下标可以重合。\n\n证明如下算术刻画。令 $L=k(N-k)-(a-1)-(b-1)$。记 $C(t)$ 为满足\n$$a u+b v+\\sum_{j=1}^k jx_j=t$$\n的非负整数元组 $(u,v,x_1,\\ldots,x_k)$ 的个数。当 $t<0$ 时，令 $C(t)=0$。对正整数 $h$，令 $(\\Delta_h f)(t)=f(t)-f(t-h)$，其中负下标处的值取零，并定义\n$$A=\\Delta_1^2\\left(\\prod_{j=1}^k\\Delta_{N-k+j}\\right) C,$$\n其中乘积表示算子复合。所求四元组恰好是同时满足下列三个条件的四元组。\n\n1. $0<k<N$、$a,b\\ge 2$ 且 $L\\ge 2$。\n2. 对每个满足 $2\\le d\\le\\max(a,b)$ 的整数 $d$，均有\n   $$\\left\\lfloor\\frac{k}{d}\\right\\rfloor+\\left\\lfloor\\frac{N-k}{d}\\right\\rfloor+\\mathbf{1}_{d\\mid a}+\\mathbf{1}_{d\\mid b}\\le\\left\\lfloor\\frac{N}{d}\\right\\rfloor.$$\n3. 对每个满足 $2\\le t\\le\\lfloor L/2\\rfloor$ 的整数 $t$，均有 $A(t)\\ge 0$。\n\n整除指示量在相应整除关系成立时为一，否则为零。",
+      "title": "具有指定例外系数的高斯二项式商的刻画"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232225-EB7E-ClassifyGaussianQuotientsWithExceptionalCoefficients",
+  "review_scope": {
+    "boundary_cases": "Empty products and empty subsets give one. At quotient degree two the exceptional indices coincide. The guard on the candidate degree justifies the use of natural subtraction there.",
+    "correspondence": {
+      "conclusion": "The Lean equivalence asks for necessity and sufficiency of the arithmetic tests for existence of the exact integer quotient with the specified coefficient pattern.",
+      "correspondence": "The cyclotomic inequalities express exact polynomiality, the finite differences express coefficients, and reciprocity accounts for the reduction of the sign tests to the midpoint.",
+      "definitions": "Finite geometric sums implement the two denominator factors. The weighted subset polynomial implements the Gaussian numerator using the definition on printed page one.",
+      "hypotheses": "The universal domain consists of natural parameters with the lower Gaussian entry bounded above by the upper entry and with two positive denominator indices.",
+      "reviewer": "site-review-zSQmFZ6LKdOuzKH2J2nrqIEtapmVFcL9j2mhwXF6vy0",
+      "scope": "The first question ranges over all admissible quadruples. The bounded computation in Section Seven and the separately posed weak monotonicity question each have their own scope.",
+      "source_statement": "The first sentence of Problem Seven dot Two on printed page sixteen of the first arXiv version asks for a classification of quadruples by exact polynomiality and the specified exceptional coefficients."
+    },
+    "dependencies": "The target imports Mathlib and defines its own Gaussian polynomial, geometric sums, finite representation counts and finite differences. The correspondence uses the source product formula and reciprocity.",
+    "domains": "The parameters and the effective test indices are natural numbers. The quotient is an integer polynomial and the difference values are integers.",
+    "nonvacuity": "The quadruple with upper entry six, lower entry one and denominator indices two and three has quotient one minus the indeterminate plus its square.",
+    "preparer": "site-publication-71add0399b06be76170f31bc11c2d612c725dd6d",
+    "reviewer": "site-review-zSQmFZ6LKdOuzKH2J2nrqIEtapmVFcL9j2mhwXF6vy0",
+    "source_sha256": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1",
+    "target_digest": "412d62f222da5dcce7f55f0d24d4f7c2892d4a9f3d23ba703e939cbbf8508a05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madjid Mirzavaziri",
+      "Daniel Yaqubi"
+    ],
+    "locator": "Section Seven, first sentence of Problem Seven dot Two, printed page sixteen.",
+    "path": "README.md",
+    "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the classification question. The exceptional sign pattern is motivated by a positivity conjecture of Victor J. W. Guo and Christian Krattenthaler for a particular family.",
+    "revision": "71add0399b06be76170f31bc11c2d612c725dd6d",
+    "sha256": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1"
+  },
+  "source_digest": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1",
+  "sources": {
+    "README.md": {
+      "sha256": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let qInteger (n : ℕ) : Polynomial ℤ :=\n    Finset.sum (Finset.range n) fun j => (Polynomial.X : Polynomial ℤ) ^ j\n  let gaussian (N k : ℕ) : Polynomial ℤ :=\n    Finset.sum (Finset.powersetCard k (Finset.range N)) fun subset =>\n      (Polynomial.X : Polynomial ℤ) ^ (Finset.sum subset id - k * (k - 1) / 2)\n  let countRepresentations (weights : List ℕ) : ℕ → ℤ :=\n    weights.foldr\n      (fun weight previous t =>\n        Finset.sum (Finset.range (t + 1)) fun u =>\n          if u * weight ≤ t then previous (t - u * weight) else 0)\n      (fun t => if t = 0 then 1 else 0)\n  let takeDifferences (offsets : List ℕ) (f : ℕ → ℤ) : ℕ → ℤ :=\n    offsets.foldr\n      (fun offset previous t =>\n        previous t - (if offset ≤ t then previous (t - offset) else 0))\n      f\n  ∀ N k a b : ℕ, k ≤ N → 1 ≤ a → 1 ≤ b →\n    let D := k * (N - k) - ((a - 1) + (b - 1))\n    let weights := [a, b] ++ (List.range k).map (fun j => j + 1)\n    let offsets := [1, 1] ++ (List.range k).map (fun j => N - k + j + 1)\n    (∃ P : Polynomial ℤ,\n      gaussian N k = qInteger a * qInteger b * P ∧\n      P.coeff 1 = -1 ∧ P.coeff (P.natDegree - 1) = -1 ∧\n      ∀ t : ℕ, t ≠ 1 → t ≠ P.natDegree - 1 → 0 ≤ P.coeff t) ↔\n    (0 < k ∧ k < N ∧ 2 ≤ a ∧ 2 ≤ b ∧ 2 ≤ D ∧\n      (∀ d : ℕ, 2 ≤ d → d ≤ max a b →\n        (if d ∣ a then 1 else 0) + (if d ∣ b then 1 else 0) +\n          k / d + (N - k) / d ≤ N / d) ∧\n      ∀ t : ℕ, 2 ≤ t → t ≤ D / 2 →\n        0 ≤ takeDifferences offsets (countRepresentations weights) t)\n",
+    "state": "preparing",
+    "target_digest": "412d62f222da5dcce7f55f0d24d4f7c2892d4a9f3d23ba703e939cbbf8508a05"
+  },
+  "target_id": "proposition"
+}
