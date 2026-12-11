@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-232225-EB7E-ClassifyGaussianQuotientsWithExceptionalCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Characterize all quadruples $(N,k,a,b)$ for which\n$$P(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q[b]_q}$$\nis a polynomial with coefficients equal to $-1$ at degrees $1$ and $D-1$, where $D=\\deg P$, and nonnegative coefficients at every other degree. The two specified indices can coincide when $D=2$.\n\nEstablish the following arithmetic characterization. Put $L=k(N-k)-(a-1)-(b-1)$. Let $C(t)$ count the nonnegative integer tuples $(u,v,x_1,\\ldots,x_k)$ such that\n$$a u+b v+\\sum_{j=1}^k jx_j=t.$$\nSet $C(t)=0$ for $t<0$. For a positive integer $h$, put $(\\Delta_h f)(t)=f(t)-f(t-h)$, using zero for negative indices, and set\n$$A=\\Delta_1^2\\left(\\prod_{j=1}^k\\Delta_{N-k+j}\\right) C,$$\nwhere the product means composition. The required quadruples are exactly those satisfying all three conditions.\n\n1. $0<k<N$, $a,b\\ge 2$, and $L\\ge 2$.\n2. For every integer $d$ with $2\\le d\\le\\max(a,b)$,\n   $$\\left\\lfloor\\frac{k}{d}\\right\\rfloor+\\left\\lfloor\\frac{N-k}{d}\\right\\rfloor+\\mathbf{1}_{d\\mid a}+\\mathbf{1}_{d\\mid b}\\le\\left\\lfloor\\frac{N}{d}\\right\\rfloor.$$\n3. For every integer $t$ with $2\\le t\\le\\lfloor L/2\\rfloor$, one has $A(t)\\ge 0$.\n\nHere each divisibility indicator is one when the divisibility holds and zero otherwise.",
+          "title": "Characterization of Gaussian binomial quotients with exceptional coefficients",
+          "value": "An exact arithmetic criterion for all Gaussian binomial quotients with the specified negative coefficients would explain which parameters display the sign pattern and give a uniform test beyond the finite search in the paper."
+        },
+        "zh": {
+          "statement": "刻画所有符合下述条件的四元组 $(N,k,a,b)$。商\n$$P(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q[b]_q}$$\n是多项式。记 $D=\\deg P$，则次数 $1$ 与 $D-1$ 处的系数均为 $-1$，其余各次的系数均非负。若 $D=2$，这两个指定下标可以重合。\n\n证明如下算术刻画。令 $L=k(N-k)-(a-1)-(b-1)$。记 $C(t)$ 为满足\n$$a u+b v+\\sum_{j=1}^k jx_j=t$$\n的非负整数元组 $(u,v,x_1,\\ldots,x_k)$ 的个数。当 $t<0$ 时，令 $C(t)=0$。对正整数 $h$，令 $(\\Delta_h f)(t)=f(t)-f(t-h)$，其中负下标处的值取零，并定义\n$$A=\\Delta_1^2\\left(\\prod_{j=1}^k\\Delta_{N-k+j}\\right) C,$$\n其中乘积表示算子复合。所求四元组恰好是同时满足下列三个条件的四元组。\n\n1. $0<k<N$、$a,b\\ge 2$ 且 $L\\ge 2$。\n2. 对每个满足 $2\\le d\\le\\max(a,b)$ 的整数 $d$，均有\n   $$\\left\\lfloor\\frac{k}{d}\\right\\rfloor+\\left\\lfloor\\frac{N-k}{d}\\right\\rfloor+\\mathbf{1}_{d\\mid a}+\\mathbf{1}_{d\\mid b}\\le\\left\\lfloor\\frac{N}{d}\\right\\rfloor.$$\n3. 对每个满足 $2\\le t\\le\\lfloor L/2\\rfloor$ 的整数 $t$，均有 $A(t)\\ge 0$。\n\n整除指示量在相应整除关系成立时为一，否则为零。",
+          "title": "具有指定例外系数的高斯二项式商的刻画",
+          "value": "对具有指定负系数的高斯二项式商给出完整算术判据，可以确定哪些参数会产生这种符号分布，并把原文的有限检索推广为适用于所有参数的统一判定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madjid Mirzavaziri",
+          "Daniel Yaqubi"
+        ],
+        "locator": "Section Seven, first sentence of Problem Seven dot Two, printed page sixteen.",
+        "path": "README.md",
+        "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the classification question. The exceptional sign pattern is motivated by a positivity conjecture of Victor J. W. Guo and Christian Krattenthaler for a particular family.",
+        "revision": "71add0399b06be76170f31bc11c2d612c725dd6d",
+        "sha256": "2d15137aeac5bbd2cadb87b8f358122698d782d00759ebe8ae03b90e4719ded1"
+      },
+      "state": "preparing",
+      "target_digest": "412d62f222da5dcce7f55f0d24d4f7c2892d4a9f3d23ba703e939cbbf8508a05"
+    }
+  }
 }
