@@ -119,7 +119,6 @@ theorem factorial_reciprocal (n : ℕ) :
     rw [factorialQ_succ,reverse_mul_of_domain, ih,factor_reciprocal _ (by omega),pow_succ]
     ring
 
-set_option maxHeartbeats 1000000 in
 theorem gaussian_reciprocal (n k : ℕ) (hk : k≤n) :
     (gaussian n k).reverse=gaussian n k := by
   have H := congrArg Polynomial.reverse (gaussian_factorial n k hk)
